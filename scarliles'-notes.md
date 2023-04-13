@@ -3,6 +3,7 @@
 ## image builder
 ### assumptions and behaviors
 - directory structure is `science/{image name}/sciserver-image.json`
+  - relative to `cwd`, may be overridden with `--root dirname` arg
 - `sciserver-image.json` may contain a string-valued field named `version`
   - `version` defaults to `1.0` if missing
   - `version` string must match re `[0-9.]*`
@@ -12,3 +13,16 @@
   - this in turn implies that `{image name}` must match the same re
 - `sciserver-image.json` must contain a string-valued field named `image`
   - `image` string must match re `[a-zA-Z0-9-_]+`
+- dockerfile `FROM` lines have no leading whitespace
+- paths to base images are discarded, i.e. `compat/foo:1.2.3` and `science/foo:1.2.3` both collapse to `foo:1.2.3`
+
+### internals
+- info dict
+  - contents of `sciserver-image.json`
+  - `version`
+  - `target`
+  - `image`
+  - `path`
+  - `dependsOn`, `neededBy`, `final`
+- candidates dict: name -> info
+
