@@ -23,6 +23,10 @@
   - `target`
   - `image`
   - `path`
-  - `dependsOn`, `neededBy`, `final`
-- candidates dict: name -> info
+  - `dependsOn`, `neededBy`, `final` (indicating a "leaf" image)
+- `candidates` dict: name -> info
+- `getCandidates` initializes `candidates` dict with all containers described in `science`
+- `getImages` returns all self-declared image tags from `candidates`
+- 
+
 
