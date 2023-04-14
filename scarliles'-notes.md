@@ -1,7 +1,11 @@
 # scarliles' notes
 
 ## image builder
-### assumptions and behaviors
+### top-line questions
+- starting with intent to create a new image and awareness of an existing image which i would like it to inherit, how do i express my intent in terms of the directory structure and file inputs expected by the image builder tool?
+- using the image builder tool, what are the circumstances in which an image does or doesn't get built?
+
+### implicit assumptions and behaviors
 - directory structure is `science/{image name}/sciserver-image.json`
   - relative to `cwd`, may be overridden with `--root dirname` arg
 - `sciserver-image.json` may contain a string-valued field named `version`
@@ -14,6 +18,7 @@
   - `target` must be unique among candidates
 - `sciserver-image.json` must contain a string-valued field named `image`
   - `image` string must match re `[a-zA-Z0-9-_]+`
+  - `{image}:{version}` is explicitly _not_ intended to be unique among images
 - dockerfile `FROM` lines have no leading whitespace
 - paths to base images are discarded, i.e. `compat/foo:1.2.3` and `science/foo:1.2.3` both collapse to `foo:1.2.3`
 
@@ -33,6 +38,11 @@
 - `getCandidates` initializes `candidates` dict with all containers described in `science`
 - `getImages` returns all self-declared image tags from `candidates`
 - `getBuildDependencies` initializes a map of dependencies within candidates (i.e. candidates depending on other candidates, not compat dependencies)
+- `checkCandidates` enforces
+  - uniqueness of `target`s
+  - DAG-shaped dependency graph
+  - all pairs `(image, version)` are referenced by exactly one image which has no dependents
+- `getBuildCandidates` initializes a list of candidates which have been force-included or changed since last commit and not force-excluded
 
 
 
