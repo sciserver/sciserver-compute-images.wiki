@@ -6,7 +6,9 @@
 - using the image builder tool, what are the circumstances in which an image does or doesn't get built?
 
 ### implicit assumptions and behaviors
-- directory structure is `science/{image name}/sciserver-image.json`
+- directory structure
+  - `science/{image name}/sciserver-image.json`
+  - `compat/{image name}/sciserver-image.json`
   - relative to `cwd`, may be overridden with `--root dirname` arg
 - `sciserver-image.json` may contain a string-valued field named `version`
   - `version` defaults to `1.0` if missing
@@ -19,6 +21,7 @@
 - `sciserver-image.json` must contain a string-valued field named `image`
   - `image` string must match re `[a-zA-Z0-9-_]+`
   - `{image}:{version}` is explicitly _not_ intended to be unique among images
+- `compat` images require a `Dockerfile`
 - dockerfile `FROM` lines have no leading whitespace
 - paths to base images are discarded, i.e. `compat/foo:1.2.3` and `science/foo:1.2.3` both collapse to `foo:1.2.3`
 
@@ -43,7 +46,7 @@
   - DAG-shaped dependency graph
   - all pairs `(image, version)` are referenced by exactly one image which has no dependents
 - `getBuildCandidates` initializes a list of candidates which have been force-included or changed since last commit and not force-excluded
-
-
+- `planBuild`
+  - 
 
 
