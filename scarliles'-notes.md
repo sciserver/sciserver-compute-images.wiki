@@ -2,8 +2,11 @@
 
 ## image builder
 ### top-line questions
+- what does image builder do?
+- how does it do it?
+  - in particular, what are the circumstances in which an image does or doesn't get built?
+- what is its model of the image creation process?
 - starting with intent to create a new image and awareness of an existing image which i would like it to inherit, how do i express my intent in terms of the directory structure and file inputs expected by the image builder tool?
-- using the image builder tool, what are the circumstances in which an image does or doesn't get built?
 
 ### implicit assumptions and behaviors
 - directory structure
@@ -45,8 +48,12 @@
   - uniqueness of `target`s
   - DAG-shaped dependency graph
   - all pairs `(image, version)` are referenced by exactly one image which has no dependents
-- `getBuildCandidates` initializes a list of candidates which have been force-included or changed since last commit and not force-excluded
-- `planBuild`
-  - 
+- `getBuildCandidates` initializes a list of candidates which have been force-included or changed since last commit (detected using git diff) and not force-excluded
+- `generateBuildPlan`
+  - Build order goes
+    - altered/included images with dependents and altered/included images with no parent first
+    - altered/included images with parents go after their parents
+    - unaltered/excluded images which depend on altered/included images
+
 
 
