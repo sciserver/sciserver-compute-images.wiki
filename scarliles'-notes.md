@@ -1,6 +1,33 @@
 # scarliles' notes
 
 ## image builder
+### to define an image
+- define the `science` base layer in `science/{science_image}`
+  - `sciserver-image.json`
+    - `image`: _required_, canonical name of the image, equivalent to docker `repository`, must match re `[a-zA-Z0-9-_]+`
+    - `version`: _optional_, major and minor version of current image, default value "1.0", must match re `[0-9.]*`
+    - `target`: _optional_, more descriptive name of the image, equivalent to a different docker `repository`, default value `{science_image}`, must match re `[a-zA-Z0-9-_]+`
+    - `compat`: _optional_, name of `compat` layer to add on top, resulting in a complete image, must be the name of a `compat` layer
+  - `Dockerfile`
+- define the `compat` top layer ("user tools") in `compat/{compat_layer}`
+  - `sciserver-image.json`
+    - `includes`: _optional_, names of other `compat` layers
+  - `Dockerfile`
+- what gets built
+  - `{repo}/sci/{target}:{version}-{commit-count}-{commit-hash}`
+  - `{repo}/sci/{target}:{version}`
+  - `{repo}/rel/{image}:{version}-{commit-count}-{commit-hash}`
+  - `{repo}/rel/{image}:{version}`
+  - the `rel` images include the `compat` layer; the `sci` images do not
+- build order
+  1. altered/included images with dependents and altered/included images with no parent
+  2. altered/included images with parents
+  3. unaltered/excluded images which depend on altered/included images
+  - altered/unaltered status is determined by `git diff`
+
+***
+
+## old image builder notes
 ### top-line questions
 - what does image builder do?
 - how does it do it?
@@ -54,6 +81,3 @@
     - altered/included images with dependents and altered/included images with no parent first
     - altered/included images with parents go after their parents
     - unaltered/excluded images which depend on altered/included images
-
-
-
